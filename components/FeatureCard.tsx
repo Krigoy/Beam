@@ -1,23 +1,27 @@
-import { LucideIcon } from 'lucide-react';
+import { LucideIcon } from "lucide-react";
 
 function FeatureCard({
-    icon: Icon,
-    title,
-    description,
+  icon: Icon,
+  title,
+  description,
 }: {
-    icon: LucideIcon;
-    title: string;
-    description: string;    
+  icon: LucideIcon;
+  title: string;
+  description: string;
 }) {
   return (
-    <div className='group p-6 rounded-lg border bg-card hover:shadow-lg transition-all duration-300 hover:border-primary/20 w-full max-w-sm text-center'>
-        <div className='w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors mx-auto'>
-            <Icon className="w-6 h-6 text-primary"/>
-        </div>
-        <h3 className="text-xl font-semibold mb-2">{title}</h3>
-        <p className="text-muted-foreground">{description}</p>
+    <div className="group flex h-full gap-4 rounded-xl border bg-card p-5 text-left transition-colors duration-200 hover:border-primary/20 sm:block sm:p-6">
+      <div className="flex size-10 shrink-0 sm:mb-4 items-center justify-center rounded-lg bg-primary/10 transition-colors group-hover:bg-primary/15">
+        <Icon className="size-5 text-primary" aria-hidden />
+      </div>
+      <div>
+        <h3 className="mb-1.5 text-base font-semibold">{title}</h3>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          {description}
+        </p>
+      </div>
     </div>
-  )
+  );
 }
 
-export default FeatureCard
+export default FeatureCard;
